@@ -144,7 +144,10 @@ Check the installation of CUDA:
 ## Testing the GPU & CUDA with Python
 
 TensorFlow test script
+
 Install TensorFlow and execute the following script:
+
+`pip install tensorflow`
 
 
 ```code
@@ -202,6 +205,7 @@ Matrix Multiplication Result:
 
 Install PyTorch and execute the following script:
 
+`pip install torch`
 
 
 ```code
@@ -227,85 +231,40 @@ This documentation provides a comprehensive guide to installing and configuring 
 
 
 
+## Fixing the warnings [If warnings occur during the installation of tensorflow or pytorch:]
 
+The warnings state that the scripts and programs added during the installation of TensorFlow, PyTorch or other Python packages are located in /home/philo/.local/bin. Since this directory is not included in your PATH, you cannot run these programs or scripts directly from the terminal.
 
 
 
+### Open your shell configuration file:
 
+If you are using bash, this is usually `.bashrc` or `.bash_profile` in your home directory.
+Use nano or another text editor to open the file, e.g:
 
+`nano ~/.bashrc`
 
 
 
+### Add the directory to the PATH:
 
+Add the following line at the end of the file:
 
 
+`export PATH="/home/philo/.local/bin:$PATH"`
 
 
+### Update your shell:
 
+For the changes to take effect, reload the configuration file, either by closing and reopening the terminal or by entering:
 
+`source ~/.bashrc`
 
 
+### Check the PATH:
 
+Check that the directory has been added correctly:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+`echo $PATH`
 
 
