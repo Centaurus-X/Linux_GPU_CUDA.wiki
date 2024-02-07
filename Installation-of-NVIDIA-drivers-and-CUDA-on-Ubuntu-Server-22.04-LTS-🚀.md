@@ -1,3 +1,6 @@
+# Linux_GPU_CUDA
+A documentation for the installation of Nvidia Driver and Cuda on a Linux VM hosted under proxmox.
+
 # Documentation: Configuration and installation of NVIDIA drivers and CUDA on Ubuntu Server 22.04 LTS 🚀🚀🚀
 
 
@@ -37,14 +40,14 @@ Install the recommended driver automatically:
 
 ## Manuelle Installation
 
-Installieren Sie bei Bedarf einen spezifischen Treiber manuell:
+If necessary, install a specific driver manually:
 
 `sudo apt install nvidia-driver-xxx`
 
 
 ## Neustart
 
-Starten Sie das System neu, um die Treiberinstallation abzuschließen:
+Restart the system to complete the driver installation:
 
 `sudo reboot`
 
@@ -120,7 +123,7 @@ Add the CUDA repository and update:
 
 ## CUDA installieren
 
-Installieren Sie CUDA:
+Install CUDA:
 
 `sudo apt-get install -y cuda`
 
@@ -147,7 +150,7 @@ TensorFlow test script
 
 Install TensorFlow and execute the following script:
 
-`pip install tensorflow`
+`python3 -m pip install tensorflow[and-cuda]`
 
 
 ```code
