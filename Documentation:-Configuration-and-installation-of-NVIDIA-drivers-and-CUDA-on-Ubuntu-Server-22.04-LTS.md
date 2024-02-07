@@ -167,7 +167,9 @@ print("Matrix Multiplication Result:\n", c)
 
 ### Output
 
-`python3 gpu_testing_tensorflow.py
+```
+
+python3 gpu_testing_tensorflow.py
 2024-02-07 19:05:05.395808: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:9261] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
 2024-02-07 19:05:05.395963: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:607] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
 2024-02-07 19:05:05.422322: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1515] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
@@ -189,7 +191,10 @@ Available GPUs:  [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU
 Matrix Multiplication Result:
  tf.Tensor(
 [[22. 28.]
- [49. 64.]], shape=(2, 2), dtype=float32)`
+ [49. 64.]], shape=(2, 2), dtype=float32)
+
+```
+
 
 
 
