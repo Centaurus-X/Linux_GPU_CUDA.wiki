@@ -149,6 +149,8 @@ print("Matrix Multiplication Result:\n", c)
 Install PyTorch and execute the following script:
 
 
+
+'''
 import torch
 
 print("Is CUDA available: ", torch.cuda.is_available())
@@ -159,6 +161,7 @@ b = torch.tensor([3., 4.], device=torch.device('cuda:0'))
 c = a + b
 
 print("Addition Result: ", c)
+'''
 
 
 
