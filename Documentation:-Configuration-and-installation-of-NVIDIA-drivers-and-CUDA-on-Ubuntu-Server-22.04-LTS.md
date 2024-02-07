@@ -110,7 +110,9 @@ Add the CUDA repository and update:
 
 `sudo apt-key adv --fetch-keys https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/3bf863cc.pub`
 
+
 `sudo add-apt-repository "deb http://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/ /"`
+
 
 `sudo apt-get update`
 
