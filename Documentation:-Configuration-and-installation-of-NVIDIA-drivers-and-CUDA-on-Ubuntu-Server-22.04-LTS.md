@@ -129,6 +129,8 @@ TensorFlow test script
 Install TensorFlow and execute the following script:
 
 
+```code
+[python]
 
 import tensorflow as tf
 
@@ -143,6 +145,8 @@ with tf.device('/device:GPU:0'):
 print("Matrix Multiplication Result:\n", c)
 
 
+```
+
 
 ## PyTorch test script
 
@@ -150,7 +154,9 @@ Install PyTorch and execute the following script:
 
 
 
-'''
+```code
+[python]
+
 import torch
 
 print("Is CUDA available: ", torch.cuda.is_available())
@@ -161,11 +167,12 @@ b = torch.tensor([3., 4.], device=torch.device('cuda:0'))
 c = a + b
 
 print("Addition Result: ", c)
-'''
+
+```
 
 
+## Summary
 
-Summary
 This documentation provides a comprehensive guide to installing and configuring NVIDIA drivers and CUDA on Ubuntu 22.04, including testing the installation with Python. Note that this guide covers general steps and specific system configurations may vary.
 
 
