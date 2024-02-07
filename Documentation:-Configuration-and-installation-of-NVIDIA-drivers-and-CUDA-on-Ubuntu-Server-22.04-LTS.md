@@ -7,6 +7,7 @@ This documentation covers the steps to install NVIDIA drivers and CUDA on Ubuntu
 Documentation: Configuration and installation of NVIDIA drivers and CUDA on Ubuntu 22.04
 This documentation covers the steps to install NVIDIA drivers and CUDA on Ubuntu 22.04, including disabling Secure Boot and using Python scripts to verify the installation.
 
+
 ## Preparation: Disabling Secure Boot
 
 Secure Boot may need to be disabled in the BIOS as it can cause issues with NVIDIA drivers. The process varies depending on the hardware, but generally you will need to go into the BIOS at system startup and turn off the Secure Boot option.
@@ -15,6 +16,7 @@ System update
 Update your system to ensure that all packages are up to date:
 
 `sudo apt update`
+
 `sudo apt upgrade`
 
 
@@ -46,6 +48,7 @@ Starten Sie das System neu, um die Treiberinstallation abzuschließen:
 
 `sudo reboot`
 
+
 ## Verification
 
 After restarting, you can check the installation with the following command:
@@ -53,19 +56,27 @@ After restarting, you can check the installation with the following command:
 `nvidia-smi`
 
 
+
 ## Blacklisting of Nouveau & AMD drivers
 
-Create a blacklist file
+### Create a blacklist file
+
 Create a blacklist file for Nouveau and AMD drivers:
 
+
 ### sudo nano /etc/modprobe.d/blacklist-nouveau.conf
+
 
 Add the following lines:
 
 
-`blacklist nouveau`
-`options nouveau modeset=0`
 `blacklist radeon`
+
+`blacklist nouveau`
+
+`options nouveau modeset=0`
+
+
 
 
 ### Updating initramfs
