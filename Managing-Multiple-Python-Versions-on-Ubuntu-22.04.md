@@ -16,7 +16,7 @@ This guide provides a comprehensive walkthrough for installing and managing mult
 ## Step 1: Installing Python
 
 
-###Python 12 Installation
+### Python 12 Installation
 
 
 #### Install compiler tools
@@ -86,7 +86,7 @@ Select the desired version by typing the selection number.
 
 ## Step 3: Managing pip for Each Python Version
 
-###Check pip Version:
+### Check pip Version:
 
 #### Verify pip for each Python version:
 
