@@ -18,11 +18,21 @@ This guide provides a comprehensive walkthrough for installing and managing mult
 
 ###Python 12 Installation
 
-#### Download Python 12:
+
+#### Install compiler tools
+
 
 ```
+sudo apt install -y build-essential zlib1g-dev libncurses5-dev libgdbm-dev libnss3-dev libssl-dev libreadline-dev libffi-dev libsqlite3-dev wget libbz2-dev
+```
+
+
+#### Download Python 12:
+
 Visit the Python Downloads Page and find the link for Python 12. Use wget to download it:
 
+
+```
 wget [Python-12-Download-Link]
 ```
 
