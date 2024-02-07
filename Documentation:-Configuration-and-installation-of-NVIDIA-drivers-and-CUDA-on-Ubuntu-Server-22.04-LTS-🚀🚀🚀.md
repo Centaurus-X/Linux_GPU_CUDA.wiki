@@ -1,4 +1,4 @@
-# Documentation: Configuration and installation of NVIDIA drivers and CUDA on Ubuntu Server 22.04 LTS
+# Documentation: Configuration and installation of NVIDIA drivers and CUDA on Ubuntu Server 22.04 LTS 🚀🚀🚀
 
 
 This documentation covers the steps to install NVIDIA drivers and CUDA on Ubuntu 22.04, including disabling Secure Boot and using Python scripts to verify the installation.
