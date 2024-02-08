@@ -58,3 +58,35 @@ To ensure cuDNN is properly installed, you can compile and run a simple CUDA pro
 
 
 Please note that access to some NVIDIA download pages and resources may require a registered NVIDIA Developer account. Also, keep your system drivers up to date for the best performance and compatibility.
+
+
+
+# Alternative installation:
+
+## The base installer is available for download below.
+
+
+[developer.nvidia.com](https://developer.nvidia.com/cudnn-downloads?target_os=Linux&target_arch=x86_64&Distribution=Ubuntu&target_version=22.04&target_type=deb_network)
+
+
+### Installation Instructions:
+ 
+
+```
+wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-keyring_1.1-1_all.debsudo dpkg -i cuda-keyring_1.1-1_all.debsudo apt-get updatesudo apt-get -y install cudnn
+```
+
+
+To install for CUDA 11, perform the above configuration but install the CUDA 11 specific package:
+
+
+```
+sudo apt-get -y install cudnn-cuda-11
+```
+
+To install for CUDA 12, perform the above configuration but install the CUDA 12 specific package:
+
+
+```
+sudo apt-get -y install cudnn-cuda-12
+```
