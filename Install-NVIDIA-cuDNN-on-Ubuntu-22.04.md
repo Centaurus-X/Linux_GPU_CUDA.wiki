@@ -77,14 +77,18 @@ wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/
 ```
 
 
-To install for CUDA 11, perform the above configuration but install the CUDA 11 specific package:
+
+#### To install for CUDA 11, perform the above configuration but install the CUDA 11 specific package:
 
 
 ```
 sudo apt-get -y install cudnn-cuda-11
 ```
 
-To install for CUDA 12, perform the above configuration but install the CUDA 12 specific package:
+
+
+
+#### To install for CUDA 12, perform the above configuration but install the CUDA 12 specific package:
 
 
 ```
