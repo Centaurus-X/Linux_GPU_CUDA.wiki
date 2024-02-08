@@ -302,3 +302,17 @@ def gpu_benchmark(size=10000):
 with tf.device('/device:GPU:0'):
     gpu_benchmark()
 ```
+
+
+
+### Test results with a Nvidia 1050 Ti
+
+
+
+```
+I tensorflow/core/common_runtime/gpu/gpu_device.cc:1929] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 3484 MB memory:  -> device: 0, name: NVIDIA GeForce GTX 1050 Ti, pci bus id: 0000:01:00.0, compute capability: 6.1
+2024-02-08 01:25:25.677012: W external/local_tsl/tsl/framework/cpu_allocator_impl.cc:83] Allocation of 400000000 exceeds 10% of free system memory.
+Matrixgröße: 10000x10000
+Dauer der Matrixmultiplikation: 1.9347 Sekunden
+```
+
