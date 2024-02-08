@@ -124,7 +124,7 @@ Add the path to your preferred Python version at the top of the PATH variable:
 
 
 ```
-echo "export PATH=\"/usr/local/bin/python3.11:\$PATH\"" >> ~/.bashrc
+echo "export PATH=\"/usr/local/bin/python3.12:\$PATH\"" >> ~/.bashrc
 ```
 
 
