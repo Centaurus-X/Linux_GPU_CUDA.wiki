@@ -121,7 +121,7 @@ Add the CUDA repository and update:
 
 
 
-## CUDA installieren
+## CUDA installation
 
 Install CUDA:
 
