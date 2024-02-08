@@ -271,4 +271,34 @@ Check that the directory has been added correctly:
 `echo $PATH`
 
 
+## GPU Benchmark
 
+### TensorFlow GPU-Benchmark-Script
+
+
+```code
+[python]
+
+
+import tensorflow as tf
+import time
+
+def gpu_benchmark(size=10000):
+    # Generieren von zufälligen Matrizen
+    A = tf.random.normal([size, size], dtype=tf.float32)
+    B = tf.random.normal([size, size], dtype=tf.float32)
+
+    # Zeitmessung der Matrixmultiplikation
+    start_time = time.time()
+    C = tf.matmul(A, B)
+    # Warten auf die Beendigung der Berechnung
+    _ = C.numpy()
+    duration = time.time() - start_time
+
+    print(f"Matrixgröße: {size}x{size}")
+    print(f"Dauer der Matrixmultiplikation: {duration:.4f} Sekunden")
+
+# GPU-Test ausführen
+with tf.device('/device:GPU:0'):
+    gpu_benchmark()
+```
