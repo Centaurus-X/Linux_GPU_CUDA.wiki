@@ -1,4 +1,4 @@
-# [Tutorial] Install NVIDIA cuDNN on Ubuntu 22.04
+# [Tutorial] Install NVIDIA cuDNN on Ubuntu Server 22.04
 
 
 ## Check System Requirements:
@@ -61,7 +61,7 @@ Please note that access to some NVIDIA download pages and resources may require 
 
 
 
-# Alternative installation:
+# Download Installer for Linux Ubuntu 22.04 x86_64  [alternative installation]:
 
 ## The base installer is available for download below.
 
