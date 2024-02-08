@@ -61,16 +61,22 @@ Please note that access to some NVIDIA download pages and resources may require 
 
 
 
-# Download Installer for Linux Ubuntu 22.04 x86_64  [alternative installation]:
+## Download Installer for Linux Ubuntu 22.04 x86_64:
 
-## The base installer is available for download below.
+
+### [alternative installation]:
+
+
+### The base installer is available for download below.
 
 
 [developer.nvidia.com](https://developer.nvidia.com/cudnn-downloads?target_os=Linux&target_arch=x86_64&Distribution=Ubuntu&target_version=22.04&target_type=deb_network)
 
 
+
 ### Installation Instructions:
- 
+
+
 
 ```
 wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-keyring_1.1-1_all.debsudo dpkg -i cuda-keyring_1.1-1_all.debsudo apt-get updatesudo apt-get -y install cudnn
@@ -78,7 +84,9 @@ wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/
 
 
 
+
 #### To install for CUDA 11, perform the above configuration but install the CUDA 11 specific package:
+
 
 
 ```
@@ -88,7 +96,9 @@ sudo apt-get -y install cudnn-cuda-11
 
 
 
+
 #### To install for CUDA 12, perform the above configuration but install the CUDA 12 specific package:
+
 
 
 ```
