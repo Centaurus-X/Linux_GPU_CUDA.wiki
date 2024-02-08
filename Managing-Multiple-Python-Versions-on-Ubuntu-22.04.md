@@ -122,6 +122,15 @@ nano ~/.bashrc
 Add the path to your preferred Python version at the top of the PATH variable:
 
 
+
+```
+echo "export PATH=\"/usr/local/bin/python3.11:\$PATH\"" >> ~/.bashrc
+```
+
+
+or
+
+
 ```
 export PATH="/usr/local/python12/bin:$PATH"
 Apply Changes:
