@@ -61,10 +61,10 @@ Please note that access to some NVIDIA download pages and resources may require 
 
 
 
-## Download Installer for Linux Ubuntu 22.04 x86_64:
 
 
-### [alternative installation]:
+## [Network installation] Installer for Linux Ubuntu 22.04 x86_64:
+
 
 
 ### The base installer is available for download below.
