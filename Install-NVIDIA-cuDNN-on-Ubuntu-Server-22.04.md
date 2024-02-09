@@ -79,11 +79,18 @@ Please note that access to some NVIDIA download pages and resources may require 
 
 
 ```
-wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-keyring_1.1-1_all.debsudo dpkg -i cuda-keyring_1.1-1_all.debsudo apt-get updatesudo apt-get -y install cudnn
+wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-keyring_1.1-1_all.deb
+
+sudo dpkg -i cuda-keyring_1.1-1_all.deb
+
+sudo apt-get update
+
+sudo apt-get -y install cudnn
 ```
 
 
 
+#### If CUDA is not yet installed
 
 #### To install for CUDA 11, perform the above configuration but install the CUDA 11 specific package:
 
@@ -92,7 +99,6 @@ wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/
 ```
 sudo apt-get -y install cudnn-cuda-11
 ```
-
 
 
 
