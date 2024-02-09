@@ -118,7 +118,16 @@ sudo apt-get -y install cudnn-cuda-12
 
 ## If there occure a problem with the repository keys
 
+
+```
+
 wget -O ~/cuda-repo-key.gpg https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/3bf863cc.pub
+
+
 sudo gpg --no-default-keyring --keyring /usr/share/keyrings/cuda-repo-keyring.gpg --import ~/cuda-repo-key.gpg
+
 echo "deb [signed-by=/usr/share/keyrings/cuda-repo-keyring.gpg] http://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/ /" | sudo tee /etc/apt/sources.list.d/cuda.list
+
 sudo apt update
+
+```
