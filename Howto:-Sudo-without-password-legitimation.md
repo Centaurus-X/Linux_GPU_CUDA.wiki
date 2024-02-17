@@ -9,14 +9,19 @@ sudo visudo
 
 ```
 
-Suchen Sie nach der Zeile, die mit %sudo beginnt. Es könnte so aussehen:
+
+Look for the line that begins with %sudo. It might look like this:
+
+
 
 ```
 
 %sudo   ALL=(ALL:ALL) ALL
 ```
 
-Ändern Sie diese Zeile so, dass sie wie folgt aussieht:
+
+Change this line so that it looks like this:
+
 
 ```
 
