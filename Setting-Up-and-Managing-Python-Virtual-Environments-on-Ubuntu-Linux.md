@@ -83,7 +83,8 @@ rm -rf myenv
 ```
 
 
-Automation with a Bash Script
+
+## Automation with a Bash Script
 
 
 For convenience, you can automate the creation and activation of virtual environments using a Bash script. Here's a simple script example:
@@ -113,6 +114,7 @@ fi
 ## Create and activate the environment
 
 
+
 ### create_activate_env $1
 
 Save this script as create_env.sh, and make it executable:
@@ -135,5 +137,5 @@ This will create and activate a virtual environment named myenv.
 
 
 
-#### Conclusion
+### Conclusion
 Python virtual environments are a powerful tool for managing project-specific dependencies. With this guide, you can set up, manage, and automate virtual environments on Ubuntu Linux, enhancing your Python development workflow.
