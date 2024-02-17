@@ -8,8 +8,12 @@ Python virtual environments are essential tools for Python developers. They allo
 ### Prerequisites
 
 Ubuntu Linux (any recent version)
+
 Python 3 installed (usually pre-installed on Ubuntu)
+
 Basic knowledge of terminal commands
+
+
 
 ## Step 1: Installing virtualenv
 
