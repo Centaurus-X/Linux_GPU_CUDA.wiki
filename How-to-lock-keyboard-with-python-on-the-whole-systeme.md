@@ -3,6 +3,7 @@
 
 ### Linux
 
+
 ```
 import subprocess
 
@@ -41,6 +42,10 @@ finally:
     print("Tastatureingaben sind wieder aktiviert.")
 
 ```
+
+
+
+### Windows
 
 
 ```
