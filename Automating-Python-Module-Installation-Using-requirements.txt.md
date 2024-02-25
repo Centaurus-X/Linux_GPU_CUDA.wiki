@@ -47,7 +47,11 @@ To install the modules listed in the requirements.txt file, use the following st
 
 Open a command line interface (CLI).
 Navigate to the directory containing the requirements.txt file.
-Run the command: pip install -r requirements.txt.
+
+
+## Run the command: ```pip install -r requirements.txt ```
+
+
 This command instructs pip, the Python package installer, to install all modules listed in the requirements.txt file.
 
 Automating Installation in a Python Script
