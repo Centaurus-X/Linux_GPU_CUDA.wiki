@@ -60,110 +60,111 @@ nano setup_tor_instances.sh
 
 Füge den folgenden Inhalt ein:
 
-#!/bin/bash
+`#!/bin/bash`
 
-# Anzahl der Tor-Instanzen
-NUM_INSTANCES=6
+`# Anzahl der Tor-Instanzen`
+`NUM_INSTANCES=6`
 
-# Basispfade und Startports definieren
-BASE_SOCKS_PORT=9050
-BASE_CONTROL_PORT=9150  # Separater Bereich für ControlPorts, um Überschneidungen zu vermeiden
-BASE_DATA_DIR="/var/lib/tor"
-BASE_CONFIG_DIR="/etc/tor"
+`# Basispfade und Startports definieren`
+`BASE_SOCKS_PORT=9050`
+`BASE_CONTROL_PORT=9150  # Separater Bereich für ControlPorts, um Überschneidungen zu vermeiden`
+`BASE_DATA_DIR="/var/lib/tor"`
+`BASE_CONFIG_DIR="/etc/tor"`
 
-# Benutzer und Gruppe für Tor-Prozesse
-tor_user="debian-tor"
-tor_group="debian-tor"
+`# Benutzer und Gruppe für Tor-Prozesse`
+`tor_user="debian-tor"`
+`tor_group="debian-tor"`
 
-# Erstellen und Konfigurieren der Tor-Instanzen
-for i in $(seq 1 $NUM_INSTANCES); do
-  SOCKS_PORT=$((BASE_SOCKS_PORT + i - 1))
-  CONTROL_PORT=$((BASE_CONTROL_PORT + i - 1))
-  DATA_DIR="${BASE_DATA_DIR}-${i}"
-  CONFIG_FILE="${BASE_CONFIG_DIR}/torrc-${i}"
+`# Erstellen und Konfigurieren der Tor-Instanzen`
+`for i in $(seq 1 $NUM_INSTANCES); do`
+  `SOCKS_PORT=$((BASE_SOCKS_PORT + i - 1))`
+  `CONTROL_PORT=$((BASE_CONTROL_PORT + i - 1))`
+  `DATA_DIR="${BASE_DATA_DIR}-${i}"`
+  `CONFIG_FILE="${BASE_CONFIG_DIR}/torrc-${i}"`
 
-  echo "Einrichten von Tor-Instanz $i:"
-  echo " - SocksPort: 0.0.0.0:$SOCKS_PORT"
-  echo " - ControlPort: 0.0.0.0:$CONTROL_PORT"
-  echo " - DataDirectory: $DATA_DIR"
-  echo " - ConfigFile: $CONFIG_FILE"
+  `echo "Einrichten von Tor-Instanz $i:"`
+  `echo " - SocksPort: 0.0.0.0:$SOCKS_PORT"`
+  `echo " - ControlPort: 0.0.0.0:$CONTROL_PORT"`
+  `echo " - DataDirectory: $DATA_DIR"`
+  `echo " - ConfigFile: $CONFIG_FILE"`
 
-  # DataDirectory erstellen
-  if [ ! -d "$DATA_DIR" ]; then
-    sudo mkdir -p "$DATA_DIR"
-    sudo chown -R $tor_user:$tor_group "$DATA_DIR"
-  fi
+  `# DataDirectory erstellen`
+  `if [ ! -d "$DATA_DIR" ]; then`
+    `sudo mkdir -p "$DATA_DIR"`
+    `sudo chown -R $tor_user:$tor_group "$DATA_DIR"`
+  `fi`
 
-  # Konfigurationsdatei erstellen
-  sudo tee "$CONFIG_FILE" > /dev/null <<EOF
-SocksPort 0.0.0.0:$SOCKS_PORT
-DataDirectory $DATA_DIR
-ControlPort 0.0.0.0:$CONTROL_PORT
-CookieAuthentication 0
-EOF
+  `# Konfigurationsdatei erstellen`
+  `sudo tee "$CONFIG_FILE" > /dev/null <<EOF`
+`SocksPort 0.0.0.0:$SOCKS_PORT`
+`DataDirectory $DATA_DIR`
+`ControlPort 0.0.0.0:$CONTROL_PORT`
+`CookieAuthentication 0`
+`EOF`
 
-done
+`done`
 
-# Systemd-Service-Dateien für jede Instanz erstellen
-for i in $(seq 1 $NUM_INSTANCES); do
-  SERVICE_FILE="/etc/systemd/system/tor@${i}.service"
-  CONFIG_FILE="${BASE_CONFIG_DIR}/torrc-${i}"
+`# Systemd-Service-Dateien für jede Instanz erstellen`
+`for i in $(seq 1 $NUM_INSTANCES); do`
+  `SERVICE_FILE="/etc/systemd/system/tor@${i}.service"`
+  `CONFIG_FILE="${BASE_CONFIG_DIR}/torrc-${i}"`
 
-  echo "Erstellen der Service-Datei für Tor-Instanz $i: $SERVICE_FILE"
+  `echo "Erstellen der Service-Datei für Tor-Instanz $i: $SERVICE_FILE"`
 
-  sudo tee "$SERVICE_FILE" > /dev/null <<EOF
-[Unit]
-Description=Tor instance $i
-After=network.target
+  `sudo tee "$SERVICE_FILE" > /dev/null <<EOF`
+`[Unit]`
+`Description=Tor instance $i`
+`After=network.target`
 
-[Service]
-Type=simple
-User=$tor_user
-Group=$tor_group
-ExecStart=/usr/bin/tor -f $CONFIG_FILE
-Restart=on-failure
+`[Service]`
+`Type=simple`
+`User=$tor_user`
+`Group=$tor_group`
+`ExecStart=/usr/bin/tor -f $CONFIG_FILE`
+`Restart=on-failure`
 
-[Install]
-WantedBy=multi-user.target
-EOF
+`[Install]`
+`WantedBy=multi-user.target`
+`EOF`
 
-done
+`done`
 
-# Systemd-Daemon neu laden
-sudo systemctl daemon-reload
+`# Systemd-Daemon neu laden`
+`sudo systemctl daemon-reload`
 
-# Alle Dienste stoppen (falls bereits gestartet)
-for i in $(seq 1 $NUM_INSTANCES); do
-  sudo systemctl stop tor@${i} 2>/dev/null
-done
+`# Alle Dienste stoppen (falls bereits gestartet)`
+`for i in $(seq 1 $NUM_INSTANCES); do`
+  `sudo systemctl stop tor@${i} 2>/dev/null`
+`done`
 
-# Alle Dienste starten und aktivieren
-for i in $(seq 1 $NUM_INSTANCES); do
-  echo "Starten von Tor-Instanz $i: tor@${i}.service"
-  sudo systemctl start tor@${i}
-  sudo systemctl enable tor@${i}
-done
+`# Alle Dienste starten und aktivieren`
+`for i in $(seq 1 $NUM_INSTANCES); do`
+  `echo "Starten von Tor-Instanz $i: tor@${i}.service"`
+  `sudo systemctl start tor@${i}`
+  `sudo systemctl enable tor@${i}`
+`done`
 
-# Status aller Instanzen überprüfen
-echo -e "\nStatus der Tor-Instanzen:"
-for i in $(seq 1 $NUM_INSTANCES); do
-  echo -e "\nStatus von Tor-Instanz $i:"
-  sudo systemctl status tor@${i} --no-pager
-done
+`# Status aller Instanzen überprüfen`
+`echo -e "\nStatus der Tor-Instanzen:"`
+`for i in $(seq 1 $NUM_INSTANCES); do`
+  `echo -e "\nStatus von Tor-Instanz $i:"`
+  `sudo systemctl status tor@${i} --no-pager`
+`done`
 
-# Zusammenfassung
-echo -e "\nAlle $NUM_INSTANCES Tor-Instanzen wurden erfolgreich eingerichtet!"
-echo "Nutze die folgenden Ports für die Socks-Verbindungen:"
-for i in $(seq 1 $NUM_INSTANCES); do
-  SOCKS_PORT=$((BASE_SOCKS_PORT + i - 1))
-  echo " - Instanz $i: 0.0.0.0:$SOCKS_PORT"
-done
+`# Zusammenfassung`
+`echo -e "\nAlle $NUM_INSTANCES Tor-Instanzen wurden erfolgreich eingerichtet!"`
+`echo "Nutze die folgenden Ports für die Socks-Verbindungen:"`
+`for i in $(seq 1 $NUM_INSTANCES); do`
+  `SOCKS_PORT=$((BASE_SOCKS_PORT + i - 1))`
+  `echo " - Instanz $i: 0.0.0.0:$SOCKS_PORT"`
+`done`
 
-echo "Nutze die folgenden Ports für die Control-Verbindungen:"
-for i in $(seq 1 $NUM_INSTANCES); do
-  CONTROL_PORT=$((BASE_CONTROL_PORT + i - 1))
-  echo " - Instanz $i: 0.0.0.0:$CONTROL_PORT"
-done
+`echo "Nutze die folgenden Ports für die Control-Verbindungen:"`
+`for i in $(seq 1 $NUM_INSTANCES); do`
+  `CONTROL_PORT=$((BASE_CONTROL_PORT + i - 1))`
+  `echo " - Instanz $i: 0.0.0.0:$CONTROL_PORT"`
+`done`
+
 
 Speichere und beende den Editor:
 
