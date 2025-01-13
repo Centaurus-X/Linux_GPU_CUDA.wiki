@@ -1,15 +1,16 @@
 Inhaltsverzeichnis
 
-    [Einführung](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/_new#einf%C3%BChrung)
-    [Voraussetzungen](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/_new#voraussetzungen)
-    [Installation von Tor](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/_new#installation-von-tor)
-    [Erstellen des Konfigurationsskripts](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/_new#erstellen-des-konfigurationsskripts)
-    [Ausführen des Konfigurationsskripts](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/_new#ausf%C3%BChren-des-konfigurationsskripts)
-    [Überprüfen der Tor-Instanzen](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/_new#%C3%BCberpr%C3%BCfen-der-tor-instanzen)
-    [Firewall-Konfiguration](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/_new#firewall-konfiguration)
-    [Verwendung der Tor-Instanzen im lokalen Netzwerk](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/_new#verwendung-der-tor-instanzen-im-lokalen-netzwerk)
-    [Zusätzliche Empfehlungen](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/_new#zus%C3%A4tzliche-empfehlungen)
-    [Fehlerbehebung](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/_new#fehlerbehebung)
+    [Einführung](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#einf%C3%BChrung)
+    [Voraussetzungen](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#voraussetzungen)
+    [Installation von Tor](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#installation-von-tor)
+    [Erstellen des Konfigurationsskripts](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#erstellen-des-konfigurationsskripts)
+    [Ausführen des Konfigurationsskripts](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#ausf%C3%BChren-des-konfigurationsskripts)
+    [Überprüfen der Tor-Instanzen](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#%C3%BCberpr%C3%BCfen-der-tor-instanzen)
+    [Firewall-Konfiguration](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#firewall-konfiguration)
+    [Verwendung der Tor-Instanzen im lokalen Netzwerk](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#verwendung-der-tor-instanzen-im-lokalen-netzwerk)
+    [Zusätzliche Empfehlungen](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#zus%C3%A4tzliche-empfehlungen)
+    [Fehlerbehebung](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#fehlerbehebung)
+
 
 Einführung
 
