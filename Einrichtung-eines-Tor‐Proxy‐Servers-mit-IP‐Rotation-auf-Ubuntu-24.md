@@ -1,3 +1,6 @@
+# Einrichtung eines Tor‐Proxy‐Servers mit IP‐Rotation auf Ubuntu 24
+
+
 ## Inhaltsverzeichnis:
 
 
@@ -904,3 +907,306 @@ Wichtige Sicherheitshinweise:
     Verwenden Sie ein starkes Passwort für den ControlPort.
     Halten Sie Ihr System und Tor auf dem neuesten Stand, um Sicherheitslücken zu vermeiden.
     Überwachen Sie regelmäßig die Tor-Logs, um sicherzustellen, dass alles ordnungsgemäß funktioniert.
+
+
+
+
+# Einrichtung des Tor-Dienstes als systemd-Service für automatischen Start
+
+## Inhaltsverzeichnis:
+
+
+1. Problemzusammenfassung
+2. Aktivieren des Tor-Dienstes für den automatischen Start
+3. Überprüfen des Dienststatus nach dem Neustart
+4. Fehlerbehebung
+5. Zusätzliche Sicherheitsempfehlungen
+6. Zusammenfassung
+
+
+
+## Problemzusammenfassung
+
+Nach einem Neustart des Systems stellt sich heraus, dass der Tor-Dienst nicht automatisch gestartet wird. Beim Versuch, den Dienst tor@default.service zu aktivieren, erhalten Sie folgende Fehlermeldung:
+
+sudo systemctl enable tor@default.service
+
+The unit files have no installation config (WantedBy=, RequiredBy=, UpheldBy=,
+Also=, or Alias= settings in the [Install] section, and DefaultInstance= for
+template units). This means they are not meant to be enabled or disabled using systemctl.
+
+Dies deutet darauf hin, dass die aktuelle systemd-Service-Datei für Tor keine [Install]-Sektion enthält, die für die Aktivierung des Dienstes erforderlich ist.
+
+## Aktivieren des Tor-Dienstes für den automatischen Start
+
+Um sicherzustellen, dass der Tor-Dienst beim Systemstart automatisch gestartet wird, müssen wir die systemd-Service-Datei anpassen und den Dienst anschließend aktivieren.
+Schritt 1: Hinzufügen der [Install]-Sektion zur tor@default.service-Datei
+
+    Öffnen der Service-Datei zur Bearbeitung:
+
+sudo nano /usr/lib/systemd/system/tor@default.service
+
+Hinzufügen der [Install]-Sektion:
+
+Scrollen Sie ans Ende der Datei und fügen Sie die folgende [Install]-Sektion hinzu:
+
+[Install]
+WantedBy=multi-user.target
+
+Vollständige Service-Datei nach der Änderung:
+
+    [Unit]
+    Description=Anonymizing overlay network for TCP
+    After=network-online.target nss-lookup.target
+    PartOf=tor.service
+    ReloadPropagatedFrom=tor.service
+
+    [Service]
+    Type=notify
+    NotifyAccess=all
+    PIDFile=/run/tor/tor.pid
+    PermissionsStartOnly=yes
+    ExecStartPre=/usr/bin/install -Z -m 02755 -o debian-tor -g debian-tor -d /run/tor
+    ExecStartPre=/usr/bin/tor --defaults-torrc /usr/share/tor/tor-service-defaults-torrc
+    ExecStart=/usr/bin/tor --defaults-torrc /usr/share/tor/tor-service-defaults-torrc
+    ExecReload=/bin/kill -HUP ${MAINPID}
+    KillSignal=SIGINT
+    TimeoutStartSec=300
+    TimeoutStopSec=60
+    Restart=on-failure
+    LimitNOFILE=65536
+
+    # Hardening
+    AppArmorProfile=-system_tor
+    NoNewPrivileges=yes
+    PrivateTmp=yes
+    PrivateDevices=yes
+    ProtectHome=yes
+    ProtectSystem=full
+    ReadOnlyDirectories=/
+    ReadWriteDirectories=-/proc
+    ReadWriteDirectories=-/var/lib/tor
+    ReadWriteDirectories=-/var/log/tor
+    ReadWriteDirectories=-/run
+    CapabilityBoundingSet=CAP_SETUID CAP_SETGID CAP_NET_BIND_SERVICE CAP_DAC_READ_SEARCH
+
+    [Install]
+    WantedBy=multi-user.target
+
+    Speichern und Schließen der Datei:
+        Drücken Sie CTRL + O, dann ENTER, um die Änderungen zu speichern.
+        Drücken Sie CTRL + X, um den Editor zu verlassen.
+
+Schritt 2: Neuladen der systemd-Konfiguration
+
+Nachdem die Service-Datei geändert wurde, muss systemd über die Änderungen informiert werden.
+
+sudo systemctl daemon-reload
+
+Schritt 3: Aktivieren des Tor-Dienstes
+
+Nun können Sie den Tor-Dienst aktivieren, sodass er beim Systemstart automatisch gestartet wird.
+
+sudo systemctl enable tor@default.service
+
+Erwartete Ausgabe:
+
+Created symlink /etc/systemd/system/multi-user.target.wants/tor@default.service → /usr/lib/systemd/system/tor@default.service.
+
+Schritt 4: Starten des Tor-Dienstes
+
+Falls der Dienst noch nicht läuft, starten Sie ihn:
+
+sudo systemctl start tor@default.service
+
+Schritt 5: Überprüfen des Dienststatus
+
+Überprüfen Sie den Status des Tor-Dienstes, um sicherzustellen, dass er aktiv ist:
+
+sudo systemctl status tor@default.service
+
+Beispielausgabe:
+
+● tor@default.service - Anonymizing overlay network for TCP
+     Loaded: loaded (/usr/lib/systemd/system/tor@default.service; enabled; preset: enabled)
+     Active: active (running) since Tue 2025-01-14 16:12:01 UTC; 9s ago
+    Process: 811 ExecStartPre=/usr/bin/install -Z -m 02755 -o debian-tor -g debian-tor -d /run/tor (code=exited, status=0/SUCCESS)
+    Process: 815 ExecStartPre=/usr/bin/tor --defaults-torrc /usr/share/tor/tor-service-defaults-torrc (code=exited, status=0/SUCCESS)
+   Main PID: 822 (tor)
+      Tasks: 5 (limit: 4613)
+     Memory: 68.6M (peak: 71.6M)
+        CPU: 1.230s
+     CGroup: /system.slice/system-tor.slice/tor@default.service
+             └─822 /usr/bin/tor --defaults-torrc /usr/share/tor/tor-service-defaults-torrc
+
+## Überprüfen des Dienststatus nach dem Neustart
+
+Um sicherzustellen, dass der Tor-Dienst beim nächsten Systemneustart automatisch gestartet wird, führen Sie einen Testneustart durch und überprüfen Sie den Dienststatus nach dem Neustart.
+Schritt 1: Neustarten des Systems
+
+sudo reboot
+
+Schritt 2: Überprüfen des Dienststatus nach dem Neustart
+
+Nach dem Neustart melden Sie sich wieder an und überprüfen Sie den Status des Tor-Dienstes:
+
+sudo systemctl status tor@default.service
+
+Beispielausgabe nach dem Neustart:
+
+● tor@default.service - Anonymizing overlay network for TCP
+     Loaded: loaded (/usr/lib/systemd/system/tor@default.service; enabled; preset: enabled)
+     Active: active (running) since Tue 2025-01-14 16:12:01 UTC; 9s ago
+    Process: 811 ExecStartPre=/usr/bin/install -Z -m 02755 -o debian-tor -g debian-tor -d /run/tor (code=exited, status=0/SUCCESS)
+    Process: 815 ExecStartPre=/usr/bin/tor --defaults-torrc /usr/share/tor/tor-service-defaults-torrc (code=exited, status=0/SUCCESS)
+   Main PID: 822 (tor)
+      Tasks: 5 (limit: 4613)
+     Memory: 68.6M (peak: 71.6M)
+        CPU: 1.230s
+     CGroup: /system.slice/system-tor.slice/tor@default.service
+             └─822 /usr/bin/tor --defaults-torrc /usr/share/tor/tor-service-defaults-torrc
+
+Bestätigung:
+
+    Active: Sollte auf active (running) stehen, was bestätigt, dass der Dienst ordnungsgemäß gestartet wurde.
+    Bootstrapped 100% (done): Zeigt, dass Tor vollständig betriebsbereit ist.
+
+## Fehlerbehebung
+
+Falls der Tor-Dienst nach dem Neustart weiterhin nicht startet oder als inactive (dead) angezeigt wird, folgen Sie diesen Schritten zur Fehlerbehebung.
+a. Überprüfen der Tor-Logs
+
+    Tor-Logs anzeigen:
+
+sudo journalctl -u tor@default.service --since "1 hour ago"
+
+Typische Fehlermeldungen und Lösungen:
+
+    ControlPort-Warnungen:
+
+[warn] You have a ControlPort set to accept connections from a non-local address...
+
+Lösung: Diese Warnung ist ein Hinweis auf potenzielle Sicherheitsrisiken. Stellen Sie sicher, dass der Zugriff auf den ControlPort durch Firewall-Regeln eingeschränkt ist.
+
+Warnung: Tor als Root ausführen:
+
+[warn] You are running Tor as root. You don't need to, and you probably shouldn't.
+
+Lösung: Stellen Sie sicher, dass Tor nicht als Root-Benutzer ausgeführt wird. Der tor@default.service-Dienst sollte unter dem Benutzer debian-tor laufen. Überprüfen Sie die Service-Datei:
+
+sudo nano /usr/lib/systemd/system/tor@default.service
+
+Stellen Sie sicher, dass folgende Zeilen vorhanden sind:
+
+[Service]
+User=debian-tor
+Group=debian-tor
+
+Speichern und Schließen der Datei:
+
+    Drücken Sie CTRL + O, dann ENTER, um zu speichern.
+    Drücken Sie CTRL + X, um den Editor zu verlassen.
+
+Neuladen der systemd-Konfiguration und Neustarten des Dienstes:
+
+sudo systemctl daemon-reload
+sudo systemctl restart tor@default.service
+
+Port-Konflikte:
+
+Failed to bind to 0.0.0.0:9051: Address already in use
+
+Lösung: Ein anderer Dienst verwendet bereits den Port 9051. Identifizieren Sie den Dienst und ändern Sie entweder dessen Port oder den von Tor.
+
+sudo lsof -i :9051
+
+Syntaxfehler in der torrc-Datei:
+
+Configuration was invalid
+
+Lösung: Überprüfen Sie die torrc-Datei auf Syntaxfehler.
+
+sudo tor --verify-config -f /etc/tor/torrc
+
+Falls Fehler auftreten: Öffnen Sie die torrc-Datei und korrigieren Sie die Fehler.
+
+        sudo nano /etc/tor/torrc
+
+b. Überprüfen der tor@default.service-Datei
+
+    Öffnen der Service-Datei:
+
+sudo nano /usr/lib/systemd/system/tor@default.service
+
+Überprüfen der [Service]-Sektion:
+
+Stellen Sie sicher, dass die ExecStart- und ExecStartPre-Zeilen korrekt sind und auf die richtige torrc-Datei verweisen.
+
+Beispiel:
+
+ExecStartPre=/usr/bin/install -Z -m 02755 -o debian-tor -g debian-tor -d /run/tor
+ExecStartPre=/usr/bin/tor --defaults-torrc /usr/share/tor/tor-service-defaults-torrc
+ExecStart=/usr/bin/tor --defaults-torrc /usr/share/tor/tor-service-defaults-torrc
+
+Neuladen der systemd-Konfiguration nach Änderungen:
+
+sudo systemctl daemon-reload
+
+Neustarten des Tor-Dienstes:
+
+sudo systemctl restart tor@default.service
+
+Überprüfen des Dienststatus erneut:
+
+    sudo systemctl status tor@default.service
+
+## Zusätzliche Sicherheitsempfehlungen
+
+    Firewall-Regeln einrichten:
+
+    Auch wenn ufw deaktiviert ist, ist es ratsam, spezifische Regeln einzurichten, um den Zugriff auf die Ports 9050 (SOCKS) und 9051 (ControlPort) nur auf vertrauenswürdige IP-Adressen zu beschränken.
+
+sudo ufw allow from 192.168.1.0/24 to any port 9050 proto tcp
+sudo ufw allow from 192.168.1.0/24 to any port 9051 proto tcp
+sudo ufw enable
+
+Hinweis: Ersetzen Sie 192.168.1.0/24 durch das entsprechende Subnetz Ihres internen Netzwerks.
+
+Starke Passwörter verwenden:
+
+Stellen Sie sicher, dass das für die ControlPort-Authentifizierung verwendete Passwort stark und einzigartig ist, um unautorisierten Zugriff zu verhindern.
+
+Regelmäßige Updates:
+
+Halten Sie Ihr System und Tor stets auf dem neuesten Stand, um Sicherheitslücken zu vermeiden.
+
+sudo apt update
+sudo apt upgrade -y
+
+Überwachung:
+
+    Tor-Logs überwachen:
+
+    Überwachen Sie regelmäßig die Tor-Logs, um sicherzustellen, dass keine unerwarteten Fehler auftreten.
+
+sudo journalctl -u tor@default.service -f
+
+Systemd-Status überprüfen:
+
+Stellen Sie sicher, dass der Tor-Dienst aktiv bleibt und nach Neustarts automatisch startet.
+
+        sudo systemctl status tor@default.service
+
+## Zusammenfassung
+
+Durch die folgenden Schritte haben Sie erfolgreich den Tor-Dienst als systemd-Service eingerichtet, sodass er automatisch beim Systemstart gestartet wird:
+
+    Hinzufügen der [Install]-Sektion zur tor@default.service-Datei.
+    Neuladen der systemd-Konfiguration mit daemon-reload.
+    Aktivieren des Tor-Dienstes für den automatischen Start mit systemctl enable.
+    Starten und Überprüfen des Tor-Dienstes mit systemctl start und systemctl status.
+    Testen des automatischen Starts durch Neustarten des Systems und erneutes Überprüfen des Dienststatus.
+    Durchführen von Fehlerbehebungsmaßnahmen, falls der Dienst nach dem Neustart nicht korrekt startet.
+    Implementieren zusätzlicher Sicherheitsempfehlungen zur Absicherung Ihres Tor-Proxy-Servers.
+
+Diese Konfiguration stellt sicher, dass Ihr Tor-Proxy-Server stabil und sicher läuft und die IP-Rotation wie erwartet funktioniert. Sollten Sie weitere Fragen oder Probleme haben, zögern Sie nicht, zusätzliche Unterstützung anzufordern oder die Tor-Community zu konsultieren.
