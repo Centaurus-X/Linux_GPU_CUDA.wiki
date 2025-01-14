@@ -1,23 +1,23 @@
 Inhaltsverzeichnis:
 
-    [Einleitung](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#einleitung)
-    [Voraussetzungen](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#voraussetzungen)
+    Einleitung
+    Voraussetzungen
     Installation von Tor
-    [Konfiguration von Tor](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#konfiguration-von-tor)
-        [Bearbeiten der torrc-Datei](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#bearbeiten-der-torrc-datei)
-        [Generieren eines Hashed Control Passwords](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#generieren-eines-hashed-control-passwords)
-    [Starten und Überprüfen des Tor-Dienstes](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#starten-und-%C3%BCberpr%C3%BCfen-des-tor-dienstes)
-    [Sicherheitseinstellungen](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#sicherheitseinstellungen)
-        [Firewall-Regeln mit UFW](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#firewall-regeln-mit-ufw)
-    [Python-Skript für IP-Rotation](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#python-skript-f%C3%BCr-ip-rotation)
-        [Installation der Abhängigkeiten](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#installation-der-abh%C3%A4ngigkeiten)
-        [Erstellen des Skripts](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#erstellen-des-skripts)
-        [Ausführen des Skripts](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#ausf%C3%BChren-des-skripts)
-    [Testen der IP-Rotation](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#testen-der-ip-rotation)
-        [Testen mit Telnet](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#testen-mit-telnet)
-        [Testen mit dem Python-Skript](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#testen-mit-dem-python-skript)
-    [Fehlerbehebung](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#fehlerbehebung)
-    [Zusammenfassung](https://github.com/Centaurus-X/Linux_GPU_CUDA/wiki/Dokumentation-zur-Installation-und-Einrichtung-von-Tor-mit-mehreren-Instanzen/_edit#zusammenfassung)
+    Konfiguration von Tor
+        Bearbeiten der torrc-Datei
+        Generieren eines Hashed Control Passwords
+    Starten und Überprüfen des Tor-Dienstes
+    Sicherheitseinstellungen
+        Firewall-Regeln mit UFW
+    Python-Skript für IP-Rotation
+        Installation der Abhängigkeiten
+        Erstellen des Skripts
+        Ausführen des Skripts
+    Testen der IP-Rotation
+        Testen mit Telnet
+        Testen mit dem Python-Skript
+    Fehlerbehebung
+    Zusammenfassung
 
 Einleitung
 
